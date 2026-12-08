@@ -1,5 +1,7 @@
 # standalone-project-scaffolder
 
+[![CI](https://github.com/liubarryteb12/standalone-project-scaffolder/actions/workflows/ci.yml/badge.svg)](https://github.com/liubarryteb12/standalone-project-scaffolder/actions/workflows/ci.yml)
+
 给 AI Agent 用的独立项目脚手架：一条命令生成一个自带调度引擎、规范索引、双级台账与全套单测的工程仓库，并附一套可复制的治理规约与提示词。
 
 版本：**1.2.0**（技能与便携底座一体，不依赖任何本机母工程路径）。

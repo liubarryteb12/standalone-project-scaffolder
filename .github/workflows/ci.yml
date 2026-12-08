@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine-tests:
+    name: Engine unit tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r engine/requirements.txt
+      - name: Run unit tests
+        working-directory: engine
+        run: python -m pytest tests/unit -q
+
+  scaffold-e2e:
+    name: Scaffold + verify (${{ matrix.mode }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [standard, full]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r engine/requirements.txt
+      - name: Scaffold ${{ matrix.mode }} project
+        run: >
+          python standalone-project-scaffolder/scripts/scaffold_project.py
+          --target "${{ runner.temp }}/verify-${{ matrix.mode }}"
+          --name Verify
+          --mode ${{ matrix.mode }}
+          --no-verify
+      - name: Unit tests
+        working-directory: ${{ runner.temp }}/verify-${{ matrix.mode }}
+        run: python -m pytest tests/unit -q
+      - name: Validate index, ledger and skills
+        working-directory: ${{ runner.temp }}/verify-${{ matrix.mode }}
+        run: |
+          python tools/dev/reference_cli.py validate
+          python tools/dev/ledger_cli.py validate
+          python tools/dev/skill_cli.py validate
