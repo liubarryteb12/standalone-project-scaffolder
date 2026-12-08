@@ -1,0 +1,24 @@
+version: 1.0.0
+skills:
+- id: skill-project-example_project_rule
+  name: example_project_rule
+  path: project_skills/example_project_rule
+  title: 示例项目级技能：新业务接入规约装载
+  description: 演示项目级技能的元数据格式与随项目走的安装方式。新项目接入业务时，用此类技能承载项目专属的 SOP，交付时随仓库一并带走。
+  status: in-progress
+  invocation_mode:
+  - agent
+  required_references:
+  - ref-doc-platform-base-rules
+- id: skill-project-gzh-ops
+  name: gzh-ops
+  path: project_skills/gzh-ops
+  title: 公众号全流程运营编排（选题→写作→审评→出图排版→发布对账）
+  description: 公众号内容运营的统一编排技能。当用户要做公众号选题或起标题、写公众号长文、给文章打分终审、出封面配图、把 Markdown 排版成公众号
+    HTML、批量产文章、导入微信草稿箱、发布前门禁、五源对账或复盘时，使用本技能作为唯一入口。它把分散在 pkos-suite 子技能、gzh-design、gzh-matrix-pipeline、567-image-generation
+    的能力收敛为一条可恢复的分阶段流水线，统一产物目录、统一凭据管理、统一三层审核，规避旧链路的硬编码路径与脚本错配。触发词：公众号、微信文章、微信排版、选题、起标题、公众号长文、打分终审、封面配图、草稿箱、发布对账、批量出文。
+  status: in-progress
+  invocation_mode:
+  - agent
+  - user
+  required_references: []

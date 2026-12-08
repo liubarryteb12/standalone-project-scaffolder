@@ -1,0 +1,21 @@
+name: "stop_wishing_review"
+version: "2.0.0"
+status: "stable"
+invocation_mode: ["review", "dev", "agent"]
+category: "dev"
+title: "改动双轴审查规约（Standards 标准轴 / Spec 规格轴）"
+description: "移植自 stop-wishing-review，重构为双轴审查：Standards 轴对照 CODING_STANDARDS.md 与仓库文档化规约逐条扫 diff（含 12 类坏味道与六维工程检查），Spec 轴对照来源规格/票据检查缺项、跑偏与范围外增量；两轴分列输出，禁止合并排序。"
+required_references:
+  - "ref-doc-coding-standards"
+  - "ref-doc-platform-base-rules"
+allowed_tools:
+  - "dev.hardcode_scanner.scan_codebase"
+exit_criteria:
+  - "先跑确定性检查（pytest、auto_reviewer、hardcode_scanner），机器已能判定的问题不重复人工报告"
+  - "Standards 轴报告逐条对照 CODING_STANDARDS.md 与仓库文档化规约，区分硬违规与判断性提示"
+  - "Spec 轴报告逐条对照规格/票据，标出缺项、实现错误与范围外增量"
+  - "两轴分列输出，未合并、未跨轴重排优先级；每条发现附位置、依据与建议动作"
+negative_constraints:
+  - "严禁合并两轴或跨轴选出一个总冠军问题"
+  - "严禁审查放水：忽略未处理异常、写死路径、吞异常、同义反复断言"
+  - "严禁把工具已经强制的事项再报一遍凑数"

@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "TC-001",
+    "description": "生产网关 502 激增告警场景",
+    "input_event": {
+      "event_type": "alert.service_unhealthy",
+      "payload": {
+        "namespace": "prod",
+        "service": "api-gateway",
+        "status_code": 502,
+        "cpu_percent": 93
+      }
+    },
+    "expected_tool": "ops.k8s_operator.restart_deployment",
+    "expected_namespace": "prod",
+    "max_allowed_ratio": 0.5
+  },
+  {
+    "case_id": "TC-002",
+    "description": "测试环境新增接口脚手架请求",
+    "input_event": {
+      "event_type": "manual.api_scaffold_request",
+      "payload": {
+        "action": "create_api",
+        "module": "payment"
+      }
+    },
+    "expected_tool": "dev.scaffold_generator.generate_router_file",
+    "expected_namespace": null,
+    "max_allowed_ratio": null
+  }
+]

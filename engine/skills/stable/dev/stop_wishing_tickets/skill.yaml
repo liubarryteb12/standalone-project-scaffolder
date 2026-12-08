@@ -1,0 +1,23 @@
+name: "stop_wishing_tickets"
+version: "2.0.0"
+status: "stable"
+invocation_mode: ["tasklist", "dev", "agent"]
+category: "dev"
+title: "票据垂直切片与验收指令强绑定规约 (E11-E13)"
+description: "移植自 stop-wishing-tickets 铁律，并引入垂直切片与阻塞边：把规格拆成可独立验收的 tracer bullet 票据，声明阻塞边并从前沿取票；每条验收标准 1:1 绑定机器可执行验证命令，缺少退出断言的票据一律熔断。"
+required_references:
+  - "ref-doc-coding-standards"
+  - "ref-doc-platform-base-rules"
+allowed_tools:
+  - "dev.hardcode_scanner.scan_codebase"
+exit_criteria:
+  - "每张票据是一条垂直切片，切穿所有相关层，可独立演示或验证 (E13)"
+  - "每张票据声明阻塞边；无阻塞边的票据构成前沿，可立即开工"
+  - "DAG 中所有任务节点必须具备明确的退出标准 post_conditions (E11)"
+  - "每条 post_condition 必须 1:1 绑定具体的机器可执行 verify_command (E12)"
+  - "票据粒度与阻塞边经人类确认后才发布，禁止自行放行"
+negative_constraints:
+  - "严禁把票据写成步骤列表或按层横向切开"
+  - "严禁口头模糊验收（如「看起来没问题」「大致正常」）"
+  - "严禁未跑通验证指令就标记任务 COMPLETED"
+  - "严禁执行时跳票：只能从阻塞边已全部满足的前沿取票"

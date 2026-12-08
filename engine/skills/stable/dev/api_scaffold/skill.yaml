@@ -1,0 +1,24 @@
+name: "api_scaffold"
+version: "1.0.0"
+status: "stable"                        # 状态分级：已正式投产
+invocation_mode: ["user"]               # 权限模式：仅人类可显式调用生成
+category: "dev"
+title: "标准 API 接口脚手架自动生成规约"
+description: "根据接口描述自动生成符合规范的 FastAPI 路由、入参/出参模型及单元测试模板。"
+
+required_references:
+  - "ref-project-fastapi-demo"
+  - "ref-doc-internal-api-std"
+  - "ref-snippet-retry-decorator"
+
+allowed_tools:
+  - "dev.scaffold_generator.generate_router_file"
+  - "dev.scaffold_generator.generate_test_file"
+
+exit_criteria:
+  - "生成的响应体必须完全嵌套在 code, message, data, timestamp 统一结构内"
+  - "自动附带至少一个成功的用例和一个参数不合法的测试用例"
+
+negative_constraints:
+  - "严禁使用未声明的第三方库"
+  - "严禁直接返回裸 dict，必须使用 Pydantic BaseModel"

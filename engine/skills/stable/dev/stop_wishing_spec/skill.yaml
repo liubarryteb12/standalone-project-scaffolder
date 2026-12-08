@@ -1,0 +1,22 @@
+name: "stop_wishing_spec"
+version: "2.0.0"
+status: "stable"
+invocation_mode: ["spec", "dev", "agent"]
+category: "dev"
+title: "需求规格卡模板与哈希锚定规约 (card_sha256)"
+description: "移植自 stop-wishing-spec，并按规格模板与测试缝强化：把人类需求写成只含决策的规格（问题、方案、用户故事、实施决策、测试决策、范围外），计算不可篡改的 card_sha256 指纹并全程锚定，杜绝需求中间漂移。"
+required_references:
+  - "ref-doc-coding-standards"
+  - "ref-doc-platform-base-rules"
+allowed_tools:
+  - "dev.hardcode_scanner.scan_codebase"
+exit_criteria:
+  - "规格包含六段：问题陈述、解决方案、用户故事、实施决策、测试决策、范围外"
+  - "测试决策段写明测试所在的缝，并已与人类确认；优先复用既有缝并取最高层"
+  - "每次接收输入公文包必须计算规范化内容的 SHA-256 作为卡片指纹 (card_sha256)"
+  - "交付回执与断点快照中回显该指纹，保证输入与产出的因果链完整"
+negative_constraints:
+  - "严禁把具体文件路径或代码片段写进规格（原型片段为唯一例外，需注明来源）"
+  - "严禁缺测试决策的规格进入拆票"
+  - "严禁在无需求卡指纹锚定的情况下执行高风险物理变更"
+  - "严禁在执行路径上私自篡改原规格，变更必须生成新版本与新哈希"

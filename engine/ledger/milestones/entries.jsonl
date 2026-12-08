@@ -1,0 +1,1 @@
+{"id": "M-20261116-001", "type": "milestone", "date": "2026-11-16", "title": "新人接手认知成本修复：P0 文档对齐 + P1 代码缺陷修复", "reason": "审计发现 5 个入职断点、双状态枚举、spec 编译假通过、中文检索失效等高危问题，经用户授权修复", "scope": "docs+core+tools", "acceptance": {"command": "python -m pytest tests/unit", "expected": "Exit code 0"}, "related_refs": [], "status": "registered", "verification_log": [], "impact": "框架级"}

@@ -1,0 +1,107 @@
+version: 2.0.0
+references:
+- id: ref-doc-claude_base-rules
+  category: doc
+  path: references/docs/claude_base_rules.md
+  title: Claude_Base 专有业务规范与验收红线
+  description: 本项目的核心算法标准、数据精度与业务红线定义
+  applicable_tags:
+  - rules
+  - standard
+  - claude_base
+  bound_skills: []
+- id: ref-doc-platform-base-rules
+  category: doc
+  path: references/docs/platform_base_rules.md
+  title: 通用工程基座开发与交付规约
+  description: 规定通用工程基座沙箱纪律、机器验收、台账与索引寻路的强制规约
+  applicable_tags:
+  - engineering
+  - governance
+  - sandbox
+  - rules
+  bound_skills: []
+- id: ref-snippet-retry-decorator
+  category: snippet
+  path: references/snippets/retry_decorator.py
+  title: 标准异步/同步指数退避重试装饰器
+  description: 提供生产级安全的网络调用重试封装，支持指定异常类型、最大重试次数与退避因子
+  applicable_tags:
+  - network
+  - stability
+  - retry
+  bound_skills: []
+- id: ref-snippet-feishu-card
+  category: snippet
+  path: references/snippets/feishu_card_template.py
+  title: 飞书互动告警与审批卡片模板
+  description: 结构化生成具备审批按钮、富文本状态展示的飞书 Webhook 交互卡片 JSON
+  applicable_tags:
+  - notify
+  - approval
+  - feishu
+  bound_skills: []
+- id: ref-doc-internal-api-std
+  category: doc
+  path: references/docs/internal_api_standard.md
+  title: 内部 RESTful 接口与状态码设计标准
+  description: 规定所有接口的统一响应结构 (code, message, data, timestamp) 及 HTTP 状态码映射
+  applicable_tags:
+  - api
+  - standard
+  - http
+  bound_skills: []
+- id: ref-project-fastapi-demo
+  category: project
+  path: references/projects/fast_api_standard_demo
+  title: FastAPI 生产级微服务骨架范例
+  description: 标杆微服务项目结构：包含统一配置管理、依赖注入、异常拦截中间件与生命周期挂钩
+  applicable_tags:
+  - scaffold
+  - backend
+  - fastapi
+  bound_skills: []
+- id: ref-doc-prompt-suite
+  category: doc
+  path: references/docs/archive/prompt_suite.md
+  title: AI Agent 确定性工程治理配套提示词全集
+  description: 收录从冷启动入职、独立打桩、规范注册、三问对齐到沙箱编码与六维审查的全套标准提示词（已归档，外部技能教程）
+  applicable_tags:
+  - prompts
+  - governance
+  - guide
+  - onboarding
+  bound_skills: []
+- id: ref-doc-skill-tutorial
+  category: doc
+  path: references/docs/archive/skill_usage_tutorial.md
+  title: 工程化脚手架技能官方使用教程与全平台手册
+  description: 详解 standalone-project-scaffolder 安装、打桩、业务规约撰写、7步生命周期提示词与常见疑难排查（已归档，外部技能教程）
+  applicable_tags:
+  - skill
+  - tutorial
+  - manual
+  - scaffolder
+  bound_skills: []
+- id: ref-doc-project-skills-arch
+  category: doc
+  path: references/docs/project_skills_architecture.md
+  title: 项目级技能分层架构与检索规约
+  description: 规定全局精简核心与项目按需适配的两层技能模型及检索索引对接
+  applicable_tags:
+  - skills
+  - governance
+  - project-scoped
+  - routing
+  bound_skills: []
+- id: ref-doc-coding-standards
+  category: doc
+  path: CODING_STANDARDS.md
+  title: 判断性编码标准与双轴审查规范
+  description: 实现阶段按需查、审查阶段必读的编码标准：设计词汇、12 类坏味道、测试反模式、调试纪律、双轴审查输出与交付证据要求
+  applicable_tags:
+  - coding
+  - standards
+  - review
+  - tdd
+  bound_skills: []

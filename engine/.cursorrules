@@ -1,0 +1,6 @@
+# Cursor & DeepSeek Rules for Index-Driven Architecture
+- You are operating in an index-driven governance repository.
+- Always read `AGENT.md` and check `references/INDEX.yaml` before implementing features.
+- All code implementations must be quarantined in `workspace/runs/<PLAN_ID>/01_work/`.
+- Never write temporary scripts or files to project root or `workspace/01_收件箱_放客户文件`.
+- Always verify with `python -m pytest tests/unit`, `python tools/dev/reference_cli.py validate`, `python tools/dev/ledger_cli.py validate` and `python tools/dev/skill_cli.py validate`.

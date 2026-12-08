@@ -1,0 +1,22 @@
+name: "example_project_rule"
+version: "1.0.0"
+status: "in-progress"
+invocation_mode: ["agent"]
+category: "governance"
+title: "示例项目级技能：新业务接入规约装载"
+description: "演示项目级技能的元数据格式与随项目走的安装方式。新项目接入业务时，用此类技能承载项目专属的 SOP，交付时随仓库一并带走。"
+keywords:
+  - "接入"
+  - "新业务"
+  - "onboarding"
+  - "项目规约"
+applicable_tags:
+  - "onboarding"
+  - "governance"
+required_references:
+  - "ref-doc-platform-base-rules"
+exit_criteria:
+  - "项目级技能元数据通过 skill_cli validate"
+  - "prompt.md 存在且可加载"
+negative_constraints:
+  - "严禁把项目专属 SOP 写进全局 skills/ 层"

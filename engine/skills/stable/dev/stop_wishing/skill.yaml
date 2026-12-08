@@ -1,0 +1,22 @@
+name: "stop_wishing"
+version: "2.0.0"
+status: "stable"
+invocation_mode: ["user", "hook", "dev", "agent"]
+category: "dev"
+title: "反许愿式编程核心规约（缝先行、基线备份与最小改动）"
+description: "移植自 2huy4n/stop-wishing 核心规约，并按测试缝与红绿循环强化：编码前先约定接口缝与一条当前会红的验收命令，突变前建立基线快照，改动只落在最小相关语句上。防止凭感觉编程与大面积乱改。"
+required_references:
+  - "ref-doc-coding-standards"
+  - "ref-doc-platform-base-rules"
+  - "ref-doc-internal-api-std"
+allowed_tools:
+  - "dev.hardcode_scanner.scan_codebase"
+exit_criteria:
+  - "动工前完成三问澄清：输入与假设、受影响的接口与测试缝、一条当前确实变红的验收命令"
+  - "对既有代码修改前必须建立基线：git commit 快照，或 core/version_controller.py 生成的 baseline"
+  - "改动只落在与本次目标直接相关的语句上，未格式化、未重命名、未更换无关依赖"
+  - "验收命令已实际运行并转为绿色，输出原样记录在交付证据中"
+negative_constraints:
+  - "严禁没有红色验收命令就开工写代码"
+  - "严禁在脏工作区或无备份状态下直接修改核心文件"
+  - "严禁借重构之名扩大 diff、顺手格式化无关文件"

@@ -1,0 +1,28 @@
+name: "service_restart"
+version: "1.0.0"
+status: "stable"                        # 状态分级：已正式投产
+invocation_mode: ["event", "user"]      # 权限模式：支持系统事件触发及人类显式调用，禁止无序静默调用
+category: "ops"
+title: "服务异常滚动重启与自我恢复规约"
+description: "当监控发现微服务实例负载持续超限、无响应或 5xx 激增时，执行安全滚动重启。"
+
+# 关联的参考资产（执行此规约时，必须遵循的参考标准）
+required_references:
+  - "ref-snippet-feishu-card"
+  - "ref-doc-internal-api-std"
+
+# 白名单工具：Agent 仅被允许感知并调用以下工具
+allowed_tools:
+  - "ops.k8s_operator.restart_deployment"
+  - "notify.feishu_bot.send_card_message"
+
+# 成功判定指标 (Exit Criteria)
+exit_criteria:
+  - "所有重启的 Pod 状态必须在 180 秒内恢复为 1/1 Running"
+  - "HTTP 健康检查探测返回 code == 0 且 HTTP status == 200"
+
+# 绝对禁止事项（负向规约）
+negative_constraints:
+  - "严禁将 restart_ratio 设置大于 0.5，必须保留至少 50% 存活副本"
+  - "严禁在同一服务未完成重启探测前，连续发起第二次重启操作"
+  - "如果重启原因少于 10 个字，系统将直接打回拒绝执行"

@@ -1,0 +1,20 @@
+name: "stop_wishing_report"
+version: "2.0.0"
+status: "stable"
+invocation_mode: ["reporting", "dev", "data"]
+category: "dev"
+title: "带证据的自包含 HTML 交付报告渲染规约"
+description: "移植自 stop-wishing-report，并补上交付证据要求：把结构化交付回执、改动前后证据、回滚风险与爆炸半径渲染为无任何外部网络依赖的自包含 HTML 报告。"
+required_references:
+  - "ref-doc-coding-standards"
+  - "ref-doc-platform-base-rules"
+allowed_tools:
+  - "reporting.report_renderer.render_report"
+exit_criteria:
+  - "生成的 HTML 报告必须 100% 自包含（内置 CSS 与矢量排版），脱机双击可完美浏览"
+  - "报告必须完整覆盖：执行状态、统计指标、交付物相对路径表格与论文方法学草案"
+  - "报告必须包含证据段：验证命令原文、改动前失败输出、改动后通过输出"
+  - "报告必须写明回滚风险（单向门/双向门）与爆炸半径"
+negative_constraints:
+  - "严禁引用未打包的外部 CDN 样式表或外部图片链接"
+  - "严禁在没有证据段（命令原文 + 前后输出）的情况下宣称交付完成"

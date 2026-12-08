@@ -1,0 +1,126 @@
+# 平台事件与场景运行期路由总表 (ROUTER.yaml)
+# 注意：下面 3 条路由是「领域示例」，演示如何把场景绑定到技能与参考资产。
+# 接入新领域时照同样字段新增即可；示例路由可以整体替换，不必保留。
+# 定义：触发事件 -> 匹配规则 -> 对应技能 (Skill) -> 关联参考 (References) -> 审批与兜底
+#
+# 路由条目字段契约（core/route_validator.py 实际校验的字段）：
+#   id / name / trigger / target_skill / required_references /
+#   require_human_approval / fallback_action
+# 约束：id、name、trigger、target_skill 为必填；target_skill 必须指向真实存在且含 skill.yaml 的技能目录；
+#       required_references 的每一项必须已在 references/INDEX.yaml 登记且物理可寻址；
+#       引用不存在或技能目录缺失即校验失败。
+
+version: "1.0.0"
+
+routes:
+  # 场景 1：服务节点异常告警与自动重启
+  - id: "route-ops-service-restart"
+    name: "服务高负载/无响应自动滚动重启"
+    category: "ops"
+    domain_example: true
+    assigned_persona: "persona-devops-sre"      # 激活 SRE 站点可靠性专家人格
+    trigger:
+      event_type: "alert.service_unhealthy"
+      match_expression: "payload.status_code >= 500 or payload.cpu_percent > 90"
+    target_skill: "skills/stable/ops/service_restart"
+    required_references:
+      - "ref-snippet-feishu-card"
+      - "ref-doc-internal-api-std"
+    require_human_approval: true               # 高危操作，需人工卡片确认
+    fallback_action: "notify_oncall_engineer"  # 失败/异常时的保底机制
+
+  # 场景 2：标准化接口脚手架自动生成
+  - id: "route-dev-api-scaffold"
+    name: "新功能业务接口代码脚手架生成"
+    category: "dev"
+    domain_example: true
+    assigned_persona: "persona-general-engineer" # 激活通用软件与算法架构专家人格
+    trigger:
+      event_type: "manual.api_scaffold_request"
+      match_expression: "payload.action == 'create_api'"
+    target_skill: "skills/stable/dev/api_scaffold"
+    required_references:
+      - "ref-project-fastapi-demo"
+      - "ref-doc-internal-api-std"
+      - "ref-snippet-retry-decorator"
+    require_human_approval: false
+    fallback_action: "abort_and_log_error"
+
+  # 场景 3：全工程代码拓扑与依赖图谱分析
+  - id: "route-dev-code-graph"
+    name: "项目代码关系图谱与架构分层静态分析"
+    category: "dev"
+    domain_example: true
+    assigned_persona: "persona-base-engineer"
+    trigger:
+      event_type: "manual.code_graph_request"
+      match_expression: "payload.action == 'analyze_graph'"
+    target_skill: "skills/stable/dev/code_graph_analysis"
+    required_references:
+      - "ref-doc-internal-api-std"
+    require_human_approval: false
+    fallback_action: "abort_and_log_error"
+
+  # 场景 4：编码前澄清（三问 + 测试缝）
+  - id: "route-dev-clarify"
+    name: "编码前三问澄清与测试缝约定"
+    category: "dev"
+    domain_example: true
+    assigned_persona: "persona-general-engineer"
+    trigger:
+      event_type: "dev.before_coding"
+      match_expression: "payload.stage == 'clarify'"
+    target_skill: "skills/stable/dev/stop_wishing"
+    required_references:
+      - "ref-doc-coding-standards"
+      - "ref-doc-platform-base-rules"
+    require_human_approval: true
+    fallback_action: "block_until_clarified"
+
+  # 场景 5：需求规格编写与指纹锚定
+  - id: "route-dev-spec"
+    name: "需求规格六段模板与 card_sha256 锚定"
+    category: "dev"
+    domain_example: true
+    assigned_persona: "persona-base-engineer"
+    trigger:
+      event_type: "dev.spec_request"
+      match_expression: "payload.stage == 'spec'"
+    target_skill: "skills/stable/dev/stop_wishing_spec"
+    required_references:
+      - "ref-doc-coding-standards"
+      - "ref-doc-platform-base-rules"
+    require_human_approval: false
+    fallback_action: "abort_and_log_error"
+
+  # 场景 6：规格拆票（垂直切片 + 阻塞边）
+  - id: "route-dev-tickets"
+    name: "规格拆成垂直切片票据并绑定验证指令"
+    category: "dev"
+    domain_example: true
+    assigned_persona: "persona-base-engineer"
+    trigger:
+      event_type: "dev.tickets_request"
+      match_expression: "payload.stage == 'tickets'"
+    target_skill: "skills/stable/dev/stop_wishing_tickets"
+    required_references:
+      - "ref-doc-coding-standards"
+      - "ref-doc-platform-base-rules"
+    require_human_approval: false
+    fallback_action: "abort_and_log_error"
+
+  # 场景 7：交付前双轴审查
+  - id: "route-dev-review"
+    name: "改动双轴审查（Standards / Spec）"
+    category: "dev"
+    domain_example: true
+    assigned_persona: "persona-general-engineer"
+    trigger:
+      event_type: "dev.before_delivery"
+      match_expression: "payload.stage == 'review'"
+    target_skill: "skills/stable/dev/stop_wishing_review"
+    required_references:
+      - "ref-doc-coding-standards"
+      - "ref-doc-platform-base-rules"
+    require_human_approval: false
+    fallback_action: "block_delivery"

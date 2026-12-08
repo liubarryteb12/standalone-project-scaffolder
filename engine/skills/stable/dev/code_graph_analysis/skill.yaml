@@ -1,0 +1,22 @@
+name: "code_graph_analysis"
+version: "1.0.0"
+status: "stable"
+invocation_mode: ["user", "event"]
+category: "dev"
+title: "代码关系拓扑图谱与静态依赖分析规约"
+description: "使用 AST 静态扫描项目代码，分析模块分层、调用依赖、双向循环引用并生成 Mermaid 关系图谱。"
+
+required_references:
+  - "ref-doc-internal-api-std"
+
+allowed_tools:
+  - "dev.code_graph_builder.analyze_project_graph"
+
+exit_criteria:
+  - "必须成功提取工程所有核心 Python 模块的依赖关系"
+  - "生成的 Mermaid 关系图必须语法无误且可直接可视化渲染"
+  - "明确报告是否存在潜在的双向循环引用告警"
+
+negative_constraints:
+  - "严禁使用第三方未隔离的爬虫或外部网络解析"
+  - "扫描必须排除 storage/baselines、.git 与 __pycache__ 目录"

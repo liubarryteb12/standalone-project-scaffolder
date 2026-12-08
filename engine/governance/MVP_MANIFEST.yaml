@@ -1,0 +1,101 @@
+version: 1.0.7-spec-goal
+release_date: '2026-11-13'
+governance_lead: architecture-owner
+blocks:
+  governance:
+    version: v1.0.7-spec-goal
+    description: 平台最高宪法、AI入职纪律、业务边界、商用合规许可、迁移指南、规格模板、索引寻路指南与统一术语词典
+    core_files:
+    - spec.md
+    - governance/CONSTITUTION.md
+    - AGENT.md
+    - SCOPE.md
+    - GLOSSARY.md
+    - LICENSES.md
+    - MIGRATION.md
+    - SPEC_TEMPLATE.md
+    - PROJECT_SPEC_AND_INDEXING_GUIDE.md
+    - core/governance_compiler.py
+    health_check: 文件存在且非空，且通过 SPEC 核心三原则验证
+  router:
+    version: v1.0.7-spec-goal
+    description: 事件与成熟生产规约的双向映射系统
+    core_files:
+    - ROUTER.yaml
+    - core/dispatcher.py
+    - core/route_validator.py
+    health_check: yaml 解析合法，至少包含 2 条生产就绪路由
+  ledgers:
+    version: v1.0.7-spec-goal
+    description: 成功标杆、踩坑防线与能力复用统一总账
+    core_files:
+    - ledger/knowledge_ledger.jsonl
+    health_check: 统一知识台账存在且包含 pitfall/pattern/reuse 条目
+  references:
+    version: v1.0.7-spec-goal
+    description: 只读参考规范、黄金代码片段、ADR 架构决策与规范索引中枢
+    core_files:
+    - references/INDEX.yaml
+    - references/docs/adr/0001-code-sandwich-and-pydantic-firewall.md
+    - references/snippets/retry_decorator.py
+    - references/snippets/feishu_card_template.py
+    - core/reference_manager.py
+    - tools/dev/reference_cli.py
+    health_check: 索引与文件双向匹配
+  skills:
+    version: v1.0.7-spec-goal
+    description: SOP 转化后的分级技能资产 (含反许愿式 stop-wishing 系列技能)
+    core_files:
+    - skills/stable/ops/service_restart/skill.yaml
+    - skills/stable/ops/service_restart/prompt.md
+    - skills/stable/dev/api_scaffold/skill.yaml
+    - skills/stable/dev/api_scaffold/prompt.md
+    - skills/stable/dev/code_graph_analysis/skill.yaml
+    - skills/stable/dev/stop_wishing/skill.yaml
+    - skills/stable/dev/stop_wishing_tickets/skill.yaml
+    - skills/stable/dev/stop_wishing_review/skill.yaml
+    - skills/stable/dev/stop_wishing_report/skill.yaml
+    - skills/stable/dev/stop_wishing_spec/skill.yaml
+    - skills/in-progress/README.md
+    health_check: stable 下规约必须包含 status、invocation_mode 与 exit_criteria
+  execution_and_defense:
+    version: v1.0.7-spec-goal
+    description: 纯代码白名单工具与 Pydantic 强类型防火墙 (含迁移脚手架、硬编码扫描、审查管线、物理边界守卫与工作区脚手架)
+    core_files:
+    - schemas/tool_args.py
+    - schemas/events.py
+    - schemas/envelopes.py
+    - schemas/vibe_coding_args.py
+    - tools/examples/ops/k8s_operator.py
+    - tools/examples/notify/feishu_bot.py
+    - tools/dev/code_graph_builder.py
+    - tools/dev/hardcode_scanner.py
+    - tools/dev/license_checker.py
+    - tools/dev/project_migrator.py
+    - tools/dev/diff_analyzer.py
+    - tools/dev/auto_reviewer.py
+    - tools/dev/boundary_guard.py
+    - tools/dev/init_workspace.py
+    - tools/dev/data_validator.py
+    - tools/reporting/report_renderer.py
+    health_check: Pydantic 模型正常加载，单测拦截率 100%
+  runtime_controls:
+    version: v1.0.7-spec-goal
+    description: 循环熔断控制器、切面钩子、断点检查点、任务清单、规格说明书编译、VibeCoding 守卫与 /goal 自主编排
+    core_files:
+    - core/loop_controller.py
+    - core/hooks.py
+    - core/checkpoint.py
+    - core/envelope_parser.py
+    - core/tasklist.py
+    - core/environment_info.py
+    - core/spec_compiler.py
+    - core/goal_orchestrator.py
+    - core/vibe_guard.py
+    - hooks/safety_hook.py
+    - hooks/audit_hook.py
+    - hooks/vibe_coding_hook.py
+    - run_order_easy.py
+    - run_goal.py
+    - workspace/README.md
+    health_check: 核心控制组件单测全部绿灯

@@ -1,0 +1,4 @@
+{"id": "PIT-001", "type": "pitfall", "title": "无重试次数限制导致的网络风暴与死循环", "description": "下游接口不稳定时无限重试耗尽连接池", "enforced_by": "core/loop_controller.py", "expires_at": "2027-05-01"}
+{"id": "PIT-002", "type": "pitfall", "title": "重启比例超出安全阈值导致雪崩", "description": "大比例重启可能造成生产雪崩，强制约束 restart_ratio <= 0.5", "enforced_by": "schemas/tool_args.py", "expires_at": "2027-05-01"}
+{"id": "CASE-001", "type": "pattern", "title": "生产网关504超时自动平滑滚动重启", "description": "滚动比例锁定25%实现零停机自动恢复", "enforced_by": "skills/stable/ops/service_restart/skill.yaml", "expires_at": "2027-05-01"}
+{"id": "REUSE-001", "type": "reuse", "title": "指数退避与安全重试装饰器", "description": "标准重试装饰器避免请求风暴", "enforced_by": "references/snippets/retry_decorator.py", "expires_at": "2027-05-01"}
