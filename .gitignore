@@ -9,3 +9,5 @@ venv/
 *.log
 .DS_Store
 Thumbs.db
+# runtime artifacts written by tests
+engine/storage/logs/*.jsonl
