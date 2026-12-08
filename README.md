@@ -90,3 +90,9 @@ Windows + Python 3.14 实测：`standard` / `full` 打桩后 `91 passed`，三�
 2. 单测夹具里保留一个格式合法但内容虚构的 `sk-` 字符串，用于验证明文密钥扫描规则，不是真实密钥。
 3. `references/docs/archive/` 是历史归档，提到的 `.bat` 启动器已移除，以 CLI 为准。
 4. 依赖：`pydantic`、`pyyaml`、`pytest`；数据校验相关单测另需 `pandas`。
+
+## 许可
+
+本仓库以 [MIT](LICENSE) 发布，可自由使用、修改、再分发与商用，保留版权声明即可。打桩生成的新项目不自动继承任何许可证，由项目所有者自行决定。
+
+依赖与参考资产的第三方许可见 [engine/LICENSES.md](engine/LICENSES.md)：核心代码自研，第三方依赖均为 MIT / BSD / Apache 等宽松许可；`stop-wishing` 的 AGPL 规约思想按洁净室方式独立重构，未嵌入其源码，不构成传染。
