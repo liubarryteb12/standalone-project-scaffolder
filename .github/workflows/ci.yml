@@ -60,3 +60,6 @@ jobs:
           python tools/dev/reference_cli.py validate
           python tools/dev/ledger_cli.py validate
           python tools/dev/skill_cli.py validate
+      - name: Framework drift check
+        working-directory: ${{ runner.temp }}/verify-${{ matrix.mode }}
+        run: python tools/dev/doctor.py --strict

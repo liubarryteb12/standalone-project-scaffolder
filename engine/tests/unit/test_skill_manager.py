@@ -165,7 +165,7 @@ def test_overview_cli_command():
         [sys.executable, "tools/dev/skill_cli.py", "overview"],
         cwd=PROJECT_ROOT,
         capture_output=True,
-        text=True,
+        text=True, encoding="utf-8", errors="replace",
     )
     assert proc.returncode == 0, proc.stderr
     assert "项目级" in proc.stdout

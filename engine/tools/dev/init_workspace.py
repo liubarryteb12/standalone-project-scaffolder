@@ -23,53 +23,68 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(_
 
 TODO_TEMPLATE = """# 【项目推进唯一主线清单】{project_name}
 
-> **执行原则**：一条线拉到底 · 人类随时可写可覆写 · AI 原生通读与执行 · 机器断言严苛验真  
+> **执行原则**：一条线拉到底 · 人类随时可写可覆写 · AI 原生通读与执行 · 机器断言严苛验真
 > **当前进度**：[░░░░░░░░░░] 0% (0/{total_steps} 步骤已完成)
 
 ---
 
-## 阶段 1：需求对齐与只读输入环境准备
-- [ ] step-01: 校验客户原始输入数据完整性
-  - 怎么算成功: python -c "import os; assert os.path.exists('workspace/01_收件箱_放客户文件')"
-  - 产物归宿: workspace/runs/{plan_id}/00_input/input_manifest.json
-- [ ] step-02: 构建初始化分析沙箱与三态环境
-  - 怎么算成功: python -c "import os; assert os.path.exists('workspace/runs/{plan_id}/01_work')"
-  - 产物归宿: workspace/runs/{plan_id}/01_work/.sandbox_ready
+## 阶段 1：需求与验收对齐
+- [ ] step-01: 写清目标、输入、输出与范围外
+  - 怎么算成功: `spec.md` 六段齐全，且每段有实质内容
+  - 产物归宿: spec.md
+- [ ] step-02: 约定一条当前会红的验收命令
+  - 怎么算成功: 命令写入 `spec.md` 第 4 节，现在执行 exit code 非 0
+  - 产物归宿: spec.md
 
-## 阶段 2：确定性业务计算与产物生成
-- [ ] step-03: 执行核心算法处理流水线
-  - 怎么算成功: python -c "import os; assert os.path.exists('workspace/runs/{plan_id}/02_output/result.csv') and os.path.getsize('workspace/runs/{plan_id}/02_output/result.csv') > 0"
-  - 产物归宿: workspace/runs/{plan_id}/02_output/result.csv
-- [ ] step-04: 渲染高保真矢量可视化图件 (300DPI)
-  - 怎么算成功: python -c "import os; assert os.path.exists('workspace/runs/{plan_id}/02_output/figure.png')"
-  - 产物归宿: workspace/runs/{plan_id}/02_output/figure.png
+## 阶段 2：最小可运行骨架
+- [ ] step-03: 打通一条端到端的最小垂直切片
+  - 怎么算成功: 约定的验收命令从红转绿
+  - 产物归宿: workspace/runs/{plan_id}/01_work/
+- [ ] step-04: 用测试锁定已实现的行为
+  - 怎么算成功: python -m pytest tests/unit 退出码 0
+  - 产物归宿: tests/unit/
 
-## 阶段 3：自包含交付结题报告与成果封箱
-- [ ] step-05: 渲染独立自包含 HTML 结题报告
-  - 怎么算成功: python -c "import os; assert os.path.exists('workspace/runs/{plan_id}/02_output/index.html')"
-  - 产物归宿: workspace/runs/{plan_id}/02_output/index.html
-- [ ] step-06: 最终成果打包压缩移入发件箱
-  - 怎么算成功: python -c "import os; assert os.path.exists('workspace/02_发件箱_给客户成品/{plan_id}_deliverable.zip')"
-  - 产物归宿: workspace/02_发件箱_给客户成品/{plan_id}_deliverable.zip
+## 阶段 3：扩展与交付
+- [ ] step-05: 按票据逐片实现，每片一绿一提交
+  - 怎么算成功: 每次勾选前，绑定的验收命令为绿
+  - 产物归宿: TODO.md 与 ledger/tasks/
+- [ ] step-06: 交付前双轴审查与证据归档
+  - 怎么算成功: Standards / Spec 两份报告齐全，含改动前后输出与回滚风险
+  - 产物归宿: workspace/runs/{plan_id}/02_output/
 """
 
-SPEC_TEMPLATE = """# 需求规格说明书 (spec.md) - {project_name}
+SPEC_TEMPLATE = """# 需求规格 (spec.md) - {project_name}
 
-## 1. 目标概述
-- **项目代号**: {plan_id}
-- **业务类型**: {pipeline_type}
-- **交付目标**: 全自动执行数据清洗、模型分析、生成 300DPI 图件与自包含结题报告。
+> **项目代号**: {plan_id}
+> **业务类型**: {pipeline_type}
+> 本文件只写决策，不写实现细节。验收命令必须可执行、可判真假。
 
-## 2. 约束与红线
-- 严格遵循四象限工作区隔离，原始数据绝对只读；
-- 中间草稿全部收敛在 `01_work/`，随用随清；
-- 最终产物必须通过 E12 机器退出断言验证，严禁虚假打勾；
-- 业务逻辑开发必须查阅 `references/INDEX.yaml` 中登记的专有业务规范。
+## 1. 问题与目标
+- 要解决的问题：
+- 完成后可观察到的变化：
+- 一句话验收：
 
-## 3. 台账纪律
-- 大方向调整（框架级、里程碑级）必须先登记到 `ledger/milestones/`，未登记不许开工；
-- 小任务与细节优化必须先登记到 `ledger/tasks/`，未登记不许开工；
-- 台账登记统一使用 `python tools/dev/ledger_cli.py add-milestone / add-task`，验收命令不绿不许关闭。
+## 2. 输入与输出
+- 输入（来源、格式、规模）：
+- 输出（文件、接口、报表）：
+- 产物落点：`workspace/runs/{plan_id}/02_output/`
+
+## 3. 约束与红线
+- 物理隔离：原始输入只读，草稿只写 `01_work/`，成品只进 `02_output/`；
+- 台账纪律：大方向先登记 `ledger/milestones/`，小任务先登记 `ledger/tasks/`；
+- 业务规范：动工前查 `references/INDEX.yaml`，不凭空发明规则。
+
+## 4. 验收命令（必须可执行）
+```bash
+# 当前会红的命令，实现后必须 exit code 0
+```
+
+## 5. 范围外（本次明确不做）
+-
+
+## 6. 风险等级
+- [ ] L0 可逆小事  [ ] L1 常规改动  [ ] L2 不可逆或高爆炸半径
+- 定级拿不准时按高一级处理，分级规则见 `RISK_TIERS.md`。
 """
 
 PROJECT_RULE_TEMPLATE = """# 【{project_name}】项目专有工作规范与业务准则
@@ -212,7 +227,7 @@ class WorkspaceScaffolder:
             root_engine_files = [
                 "SPEC.md", "AGENT.md", "AGENTS.md", "CLAUDE.md", ".cursorrules",
                 "SCOPE.md", "GLOSSARY.md", "CODING_STANDARDS.md", "LICENSES.md",
-                "PROJECT_SPEC_AND_INDEXING_GUIDE.md", "run_goal.py"
+                "PROJECT_SPEC_AND_INDEXING_GUIDE.md", "run_goal.py", ".gitattributes"
             ]
             for ef in root_engine_files:
                 src_f = os.path.join(PROJECT_ROOT, ef)

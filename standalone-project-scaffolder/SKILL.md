@@ -1,7 +1,7 @@
 ---
 name: standalone-project-scaffolder
-description: 独立项目工程化脚手架与索引驱动规范管理技能。用于一键初始化搭建完全自给自足的新项目工程仓库（方案A，支持 minimal/standard/full 三档模式与 L0/L1/L2 风险分级），集成四象限业务沙箱、确定性调度引擎（core/schemas/hooks）、治理宪法（AGENT.md/spec.md/TODO.md）、判断性编码标准（CODING_STANDARDS.md）、规范索引中枢（references/INDEX.yaml）、两级验收标准台账（ledger/milestones 大方向台账 + ledger/tasks 小任务台账）与全套单测。内置官方使用教程（USAGE_TUTORIAL.md）与 AI Agent 全生命周期 8 套配套提示词（prompt_suite.md），覆盖规格六段模板、垂直切片拆票、测试缝与红色命令、双轴审查、台账登记与机器验收全套操作指引。当用户需要新建项目、以标准工程结构打桩、挂载专有规范、登记验收台账、或让 AI 按照规范索引接手开发时使用本技能。
-version: 1.2.0
+description: 独立项目工程化脚手架与索引驱动规范管理技能。用于一键初始化搭建完全自给自足的新项目工程仓库（方案A，支持 minimal/standard/full 三档模式与 L0/L1/L2 风险分级），集成四象限业务沙箱、确定性调度引擎（core/schemas/hooks）、治理宪法（AGENT.md/spec.md/TODO.md）、判断性编码标准（CODING_STANDARDS.md）、规范索引中枢（references/INDEX.yaml）、两级验收标准台账（ledger/milestones 大方向台账 + ledger/tasks 小任务台账）与全套单测。内置官方使用教程（USAGE_TUTORIAL.md）与 AI Agent 全生命周期 8 套配套提示词（prompt_suite.md），覆盖规格六段模板、垂直切片拆票、测试缝与红色命令、双轴审查、台账登记与机器验收全套操作指引。内置 doctor 漂移体检与审计型宿主钩子开关。当用户需要新建项目、以标准工程结构打桩、挂载专有规范、登记验收台账、或让 AI 按照规范索引接手开发时使用本技能。
+version: 1.3.0
 ---
 
 # 独立项目工程化脚手架与索引驱动规范管理 (standalone-project-scaffolder)
@@ -70,7 +70,29 @@ python scripts/scaffold_project.py --target "目标路径" --name "项目英文�
 * `workspace/02_发件箱_给客户成品`：客户交付成品区；
 * `ledger/milestones/`：大方向与里程碑台账（框架级变更、方向调整，只增不改）；
 * `ledger/tasks/`：小任务与细节优化台账（功能新增、缺陷修复，绑定验收命令）；
-* `README.md`：内置 AI Agent 入职令与工程说明。
+* `README.md`：内置 AI Agent 入职令与工程说明；
+* `.scaffold_manifest.json`：框架托管文件的 SHA-256 清单，供 `doctor.py` 做只读漂移检测；
+* `.gitattributes`：统一 LF 换行，避免 Windows 下 CRLF 噪音。
+
+---
+
+### 步骤 1.5：框架体检与宿主接线（v1.3.0 新增）
+
+打桩后先体检，再按需接入宿主审计：
+
+```bash
+# 只读漂移检测：对比打桩清单，默认只提示不覆盖，退出码 0
+python tools/dev/doctor.py
+python tools/dev/doctor.py --json          # 机器可读
+python tools/dev/doctor.py --strict        # 有漂移时退出码 1，供 CI 使用
+
+# 审计型 Claude Code 钩子：恒返回 0，只记录不阻断；重复执行不会重复写入
+python tools/dev/enable_hooks.py --mode audit --dry-run
+python tools/dev/enable_hooks.py --mode audit
+python tools/dev/enable_hooks.py --mode off
+```
+
+纪律：强阻断留给 `pytest` 与 CI，宿主钩子默认只审计。跨 Windows/Linux 的 shell 差异会让阻断型钩子误杀并卡死 Agent，不要默认开启。
 
 ---
 
@@ -187,6 +209,8 @@ AI 在新项目中进行具体编码操作时，必须严格执行：
 | 查看两级台账 | `python tools/dev/ledger_cli.py list --type milestone` 或 `--type task` |
 | 校验台账完整性 | `python tools/dev/ledger_cli.py validate` |
 | 运行全量自检单元测试 | `pytest tests/unit` |
+| 框架漂移体检（只读） | `python tools/dev/doctor.py`（`--strict` 供 CI） |
+| 接入/移除审计钩子 | `python tools/dev/enable_hooks.py --mode audit\|off` |
 
 ---
 

@@ -22,6 +22,13 @@ if PROJECT_ROOT not in sys.path:
 
 from core.skill_manager import SkillManager, SkillValidationError
 
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 
 def main():
     parser = argparse.ArgumentParser(description="项目级技能管理与检索 CLI")

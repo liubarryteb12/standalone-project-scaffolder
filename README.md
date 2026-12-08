@@ -4,7 +4,9 @@
 
 给 AI Agent 用的独立项目脚手架：一条命令生成一个自带调度引擎、规范索引、双级台账与全套单测的工程仓库，并附一套可复制的治理规约与提示词。
 
-版本：**1.2.0**（技能与便携底座一体，不依赖任何本机母工程路径）。
+版本：**1.3.0**（技能与便携底座一体，不依赖任何本机母工程路径）。
+
+1.3.0 新增：通用化的 spec/TODO 模板、`.scaffold_manifest.json` 与 `doctor.py` 漂移体检、审计型 Claude Code 钩子开关、CLI 的 UTF-8 输出保护、`.gitattributes` 换行统一。
 
 ## 包里有什么
 
@@ -53,7 +55,16 @@ python tools/dev/ledger_cli.py validate
 python tools/dev/skill_cli.py validate
 ```
 
-Windows + Python 3.14 实测：`standard` / `full` 打桩后 `86 passed`，三条 validate 均退出码 0。
+体检与宿主接线：
+
+```bash
+python tools/dev/doctor.py                  # 只读漂移检测，默认只提示
+python tools/dev/doctor.py --strict         # 有漂移时退出码 1，供 CI 用
+python tools/dev/enable_hooks.py --mode audit   # 审计钩子，恒返回 0
+python tools/dev/enable_hooks.py --mode off
+```
+
+Windows + Python 3.14 实测：`standard` / `full` 打桩后 `91 passed`，三条 validate 均退出码 0，doctor 无漂移。
 
 ## 三档模式
 

@@ -12,6 +12,7 @@
 
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import shutil
@@ -27,8 +28,17 @@ if sys.platform == "win32":
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESOURCES_DIR = os.path.join(SKILL_DIR, "resources")
-SKILL_VERSION = "1.2.0"
+SKILL_VERSION = "1.3.0"
 MODES = ("minimal", "standard", "full")
+
+# 框架托管文件：doctor 只对这些文件做漂移检测，用户资产（spec/TODO/references/ledger/workspace）不纳入。
+MANAGED_DIRS = ("core", "schemas", "hooks", "governance", "tools", "tests")
+MANAGED_FILES = (
+    "AGENT.md", "AGENTS.md", "CLAUDE.md", "CODING_STANDARDS.md", "GLOSSARY.md",
+    "SCOPE.md", "LICENSES.md", "PROJECT_SPEC_AND_INDEXING_GUIDE.md",
+    "MIGRATION.md", "SPEC_TEMPLATE.md", "RISK_TIERS.md", ".gitattributes",
+    "run_goal.py", "run_order_easy.py", "requirements.txt",
+)
 
 # 各模式需要裁掉的目录（相对目标根）。裁剪只发生在刚打桩出来的空目录/引擎副本上。
 PRUNE_PLAN = {
@@ -292,6 +302,47 @@ def write_meta(target, args, engine_root, engine_script, removed, repaired):
     return meta
 
 
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def write_manifest(target, meta):
+    """记录框架托管文件的哈希，供 tools/dev/doctor.py 做只读漂移检测。"""
+    files = {}
+    for rel_dir in MANAGED_DIRS:
+        base = os.path.join(target, rel_dir)
+        if not os.path.isdir(base):
+            continue
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = [d for d in dirnames if d != "__pycache__"]
+            for filename in filenames:
+                if filename.endswith((".pyc", ".pyo")):
+                    continue
+                full = os.path.join(dirpath, filename)
+                rel = os.path.relpath(full, target).replace(os.sep, "/")
+                files[rel] = sha256_file(full)
+    for rel in MANAGED_FILES:
+        full = os.path.join(target, *rel.split("/"))
+        if os.path.isfile(full):
+            files[rel] = sha256_file(full)
+    manifest = {
+        "tool": meta["tool"],
+        "skill_version": meta["skill_version"],
+        "mode": meta["mode"],
+        "engine_version": meta["engine_version"],
+        "created_at": meta["created_at"],
+        "files": dict(sorted(files.items())),
+    }
+    path = os.path.join(target, ".scaffold_manifest.json")
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, ensure_ascii=False, indent=2)
+    return path, len(files)
+
+
 def main():
     parser = argparse.ArgumentParser(description="独立项目打桩执行助手（三档模式）")
     parser.add_argument("--target", "-t", required=True, help="目标工程绝对路径")
@@ -331,7 +382,7 @@ def main():
         print(f"  1. init_workspace.py --target {target} --name {args.name}"
               + (" --standalone" if standalone else ""))
         print(f"  2. 裁剪: {PRUNE_PLAN[args.mode] or '无'}")
-        print("  3. 写入 RISK_TIERS.md 与 .scaffold_meta.json")
+        print("  3. 写入 RISK_TIERS.md、.scaffold_meta.json 与 .scaffold_manifest.json")
         if args.mode == "minimal":
             print("  4. 覆盖 spec.md / TODO.md / CLAUDE.md / AGENTS.md / README.md 为精简版")
         return
@@ -363,6 +414,7 @@ def main():
         append_risk_section(target)
 
     meta = write_meta(target, args, engine_root, engine_script, removed, repaired)
+    manifest_path, manifest_count = write_manifest(target, meta)
 
     if standalone and not args.no_verify:
         tests_dir = os.path.join(target, "tests", "unit")
@@ -378,6 +430,8 @@ def main():
     print(f"  补齐: {', '.join(repaired) if repaired else '无'}")
     print(f"  风险分级: {os.path.join(target, 'RISK_TIERS.md')}")
     print(f"  打桩记录: {os.path.join(target, '.scaffold_meta.json')}")
+    print(f"  漂移清单: {manifest_path}（{manifest_count} 个托管文件）")
+    print(f"  框架体检: cd \"{target}\" && python tools/dev/doctor.py")
 
 
 if __name__ == "__main__":

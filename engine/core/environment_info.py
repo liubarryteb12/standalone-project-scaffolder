@@ -29,12 +29,12 @@ class EnvironmentInfo:
             branch = subprocess.check_output(
                 ["git", "rev-parse", "--abbrev-ref", "HEAD"],
                 stderr=subprocess.DEVNULL,
-                text=True
+                text=True, encoding="utf-8", errors="replace"
             ).strip()
             commit = subprocess.check_output(
                 ["git", "rev-parse", "--short", "HEAD"],
                 stderr=subprocess.DEVNULL,
-                text=True
+                text=True, encoding="utf-8", errors="replace"
             ).strip()
             return {"branch": branch, "commit": commit}
         except Exception:

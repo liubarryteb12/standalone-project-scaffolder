@@ -1,4 +1,4 @@
-# 独立工程脚手架套件 v1.2.0（技能 + 底座）安装说明
+# 独立工程脚手架套件 v1.3.0（技能 + 底座）安装说明
 
 打包日期：2026-11-23
 
@@ -56,7 +56,16 @@ python tools/dev/ledger_cli.py validate
 python tools/dev/skill_cli.py validate
 ```
 
-本包在 Windows + Python 3.14 实测：standard / full 打桩后 `86 passed`，三条 validate 均退出码 0。
+本包在 Windows + Python 3.14 实测：standard / full 打桩后 `91 passed`，三条 validate 均退出码 0，`doctor.py` 无漂移。
+
+1.3.0 新增的体检与宿主接线（可选）：
+
+```bash
+python tools/dev/doctor.py                  # 只读漂移检测，只提示不覆盖
+python tools/dev/doctor.py --strict         # 有漂移时退出码 1，供 CI
+python tools/dev/enable_hooks.py --mode audit   # 审计型钩子，恒返回 0
+python tools/dev/enable_hooks.py --mode off
+```
 
 ## 五、已知说明
 
