@@ -16,12 +16,7 @@ B（吸收架构）：在 A 基础上加 spec delta 机制与 doctor/upgrade 命
 
 ### 参谋回复
 
-[31;1mException: [0mC:\Users\18765\.claude\skills\gemini-phone-chat\scripts\gemini.ps1:142
-[36;1mLine |[0m
-[36;1m[36;1m 142 | [0m … eground)) { [36;1mthrow 'Could not bring the Gemini app to the foreground.'[0m …
-[36;1m     | [31;1m               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-[36;1m[31;1m[31;1m[36;1m     | [31;1mCould not bring the Gemini app to the foreground.[0m
-[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+（本次参谋调用失败：手机端 Gemini 未能切到前台，无回复。）
 
 ---
 
